@@ -1,0 +1,67 @@
+═══════════════════════════════════════════════════════
+   MWU RESEARCH HUB - VERCEL DEPLOYMENT CHECKLIST
+═══════════════════════════════════════════════════════
+
+✅ SETUP COMPLETE - Ready to Deploy!
+
+VERCEL DASHBOARD DEPLOYMENT (EASIEST):
+─────────────────────────────────────────────────────
+1. Push code to GitHub/GitLab/Bitbucket
+   
+2. Go to: https://vercel.com/new
+   
+3. Import your repository
+   
+4. Configure:
+   - Root Directory: frontend
+   - Framework: Vite (auto-detected)
+   - Build Command: npm run build
+   - Output Directory: dist
+   
+5. Click "Deploy"
+   
+6. Done! Site live in ~2 minutes
+
+VERCEL CLI DEPLOYMENT (ALTERNATIVE):
+─────────────────────────────────────────────────────
+1. npm install -g vercel
+2. cd frontend
+3. vercel login
+4. vercel --prod
+
+FILES READY FOR DEPLOYMENT:
+─────────────────────────────────────────────────────
+✓ vercel.json          - Routing & caching config
+✓ .vercelignore        - Excludes dev files
+✓ vite.config.ts       - Production build config
+✓ dist/                - Built files (run npm run build)
+✓ public/images        - All 4 images included
+
+IMAGES THAT WILL DISPLAY:
+─────────────────────────────────────────────────────
+✓ /mwu-seal.webp       (Header & favicon)
+✓ /mwu-campus.webp     (Home page)
+✓ /mwu-gate.webp       (About section)
+✓ /favicon.png         (Browser icon)
+
+TESTING BEFORE DEPLOY (OPTIONAL):
+─────────────────────────────────────────────────────
+cd frontend
+npm run build          # Creates production build
+npm run preview        # Test locally on port 8443
+
+TROUBLESHOOTING:
+─────────────────────────────────────────────────────
+Images not showing?
+  → Hard refresh browser (Ctrl+Shift+R)
+  → Check browser console for errors
+  → Verify files in Vercel deployment logs
+
+Build fails?
+  → Check Node version (need 18+)
+  → Run: npm install
+  → Run: npm run build (should work locally)
+
+═══════════════════════════════════════════════════════
+Need help? See DEPLOYMENT.md for detailed guide
+═══════════════════════════════════════════════════════
