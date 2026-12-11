@@ -1,2 +1,7 @@
 # AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+
+# Exclude deployment images from LFS - commit directly to Git for Vercel
+mwu-seal.webp -filter -diff -merge -text
+mwu-campus.webp -filter -diff -merge -text
+mwu-gate.webp -filter -diff -merge -text
