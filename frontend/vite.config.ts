@@ -28,17 +28,23 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
-      figmaPublicDirSync(),
-      figmaErrorOverlayReplay(),
-      figmaMissedUpdateReload(),
-      figmaModuleLoadRetry(),
-      figmaDependencyInstallReload(),
-      figmaReactRefreshBoundaryFallback(),
-      figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
-      figmaLinkedPackageSourcemaps(),
+      // Only include Figma-specific plugins in development
+      ...(mode === 'development' ? [
+        figmaSiteConfiguration(siteConfiguration),
+        figmaPublicDirSync(),
+        figmaErrorOverlayReplay(),
+        figmaMissedUpdateReload(),
+        figmaModuleLoadRetry(),
+        figmaDependencyInstallReload(),
+        figmaReactRefreshBoundaryFallback(),
+        figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
+        figmaLinkedPackageSourcemaps(),
+      ] : [
+        // Production-safe plugins only
+        figmaSiteConfiguration(siteConfiguration),
+      ]),
     ],
     resolve: {
       alias: {
