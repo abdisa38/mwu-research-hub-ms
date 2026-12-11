@@ -4,7 +4,16 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import siteConfiguration from './.figma/make/site.json'
+// Load site configuration if it exists, otherwise use defaults
+let siteConfiguration: any = {}
+try {
+  const configPath = path.resolve(__dirname, './.figma/make/site.json')
+  if (fs.existsSync(configPath)) {
+    siteConfiguration = JSON.parse(fs.readFileSync(configPath, 'utf-8'))
+  }
+} catch (error) {
+  // Site config not available, use defaults
+}
 
 
 // Vite config — https://vitejs.dev/config/
