@@ -1,0 +1,15 @@
+node_modules
+.git
+*.log
+.DS_Store
+.env.local
+.env.*.local
+coverage
+.vscode
+.idea
+*.md
+!README.md
+tests
+.figma
+AGENTS.md
+CLAUDE.md
