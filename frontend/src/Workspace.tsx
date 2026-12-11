@@ -37,7 +37,7 @@ import {
 } from "lucide-react";
 import { useStore } from "./App";
 import { Brand, roleIcons } from "./Public";
-import { AdminDashboard, DeanDashboard, governanceModules } from "./Governance";
+import { AdminDashboard, DeanDashboard, governanceModules } from "./Governance.tsx";
 import { api, isConnected, previewUser, roleInfo, roles, rubric, stages } from "./model";
 import type { Action, Attachment, Project, ProjectRole, Role, Stage } from "./model";
 
